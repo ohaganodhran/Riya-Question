@@ -1,0 +1,175 @@
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(rgba(26, 0, 0, 0.8), rgba(0, 0, 0, 0.9)),
+  url('../assets/img/background.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 10;
+}
+
+h1 {
+  color: white;
+  font-family: 'Arial', sans-serif;
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin: 10px 0;
+}
+
+#buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 30px;
+  z-index: 1001;
+}
+
+button {
+  background: transparent;
+  color: #ff4d6d;
+  border: 2px solid #ff4d6d;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  font-family: inherit;
+}
+
+button:hover {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+}
+
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: black;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s ease;
+
+  /*fix needed for black screen*/
+  z-index: 5;
+}
+
+#fade-overlay.active {
+  opacity: 1;
+}
+
+.dark-mode-text {
+  color: white !important;
+  border-color: white !important;
+  z-index: 1001 !important;
+  position: relative;
+}
+
+.dark-mode-text,
+.dark-mode-text button {
+  color: white !important;
+  border-color: white !important;
+}
+
+#button2:hover {
+  transition: none !important;
+}
+
+.celebration-text {
+  color: #ff4d6d;
+  font-size: 3rem;
+  text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+  animation: heartbeat-text 1.5s infinite;
+}
+
+@keyframes heartbeat-text {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.gif-overlay-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /*so you cant click on the gif*/
+  pointer-events: none;
+  user-select: none;
+}
+
+.no-interact-gif {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.gif-wrapper {
+  width: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 3px solid #ff4d6d;
+  pointer-events: none;
+  margin: 20px 0;
+}
+
+.sub-text {
+  color: white;
+}
+
+.spinning-rea {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid #ff4d6d;
+  box-shadow: 0 0 30px #ff4d6d;
+  z-index: 2000;
+  pointer-events: none;
+
+  backface-visibility: visible;
+}
+
+.silly-spin {
+  animation:
+    pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    horizontal-circle-spin 0.6s linear infinite;
+}
+
+@keyframes horizontal-circle-spin {
+  from {
+    transform: translate(-50%, -50%) rotateY(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotateY(360deg);
+  }
+}
+
+/*@keyframes pop-in {*/
+/*  0% { transform: translate(-50%, -50%) scale(0); }*/
+/*  100% { transform: translate(-50%, -50%) scale(1); }*/
+/*}*/
+
+/*@keyframes fast-spin {*/
+/*  from { transform: translate(-50%, -50%) rotate(0deg); }*/
+/*  to { transform: translate(-50%, -50%) rotate(360deg); }*/
+/*}*/

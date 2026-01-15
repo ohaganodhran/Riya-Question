@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/app.js" defer></script>
+  <title>YAY LABU</title>
+</head>
+<body class="final-page">
+<div id="container">
+  <h1 id="text1" class="celebration-text">YAYYYY I LAB YOUUU</h1>
+
+  <div class="gif-wrapper">
+    <img
+      src="./assets/img/milk-and-mocha.gif"
+      alt="Milk and Mocha"
+      class="no-interact-gif"
+    >
+  </div>
+
+  <h2 class="sub-text">My best n only bubi. I knew you'd pick yes :3</h2>
+  <h2 class="sub-text">There's no one else I'd have be my Valentine, I hope we have as much fun as we did last year.</h2>
+  <h2 class="sub-text">Love odi <3</h2>
+</div>
+</body>
+
+<script>
+  // genius way to play music on page load by using a local storage var
+  // have gemini to thank for this idea!!
+  document.addEventListener("DOMContentLoaded", () => {
+    const sillyMusic = new Audio("./assets/audio/silly.mp3");
+    sillyMusic.loop = true;
+
+    if (localStorage.getItem("shouldPlaySilly") === "true") {
+
+      sillyMusic.play().catch(() => {
+        document.addEventListener('click', () => {
+          sillyMusic.play();
+        }, { once: true });
+      });
+
+      localStorage.removeItem("shouldPlaySilly");
+    }
+  });
+</script>
+</html>
